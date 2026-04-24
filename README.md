@@ -1,5 +1,50 @@
 # pyreghdfe
 
+> ## ⚠️ DEPRECATED — use **StatsPAI** instead
+>
+> **`pyreghdfe` 0.3.0 is the final release.** The package is no longer
+> maintained. Its entire feature surface — multi-way FE OLS,
+> robust / multi-way cluster SEs, singleton dropping, weights, LSMR/LSQR
+> Krylov solvers — is now a strict subset of
+> [**StatsPAI**](https://github.com/brycewang-stanford/StatsPAI) (v1.6.6+).
+>
+> ```bash
+> pip install statspai
+> ```
+>
+> ```python
+> # pyreghdfe (legacy)
+> from pyreghdfe import reghdfe
+> res = reghdfe(data=df, y="wage", x=["experience"],
+>               fe=["firm_id", "year"], cluster=["firm_id"])
+>
+> # StatsPAI equivalent
+> import statspai as sp
+> res = sp.absorb_ols(
+>     y=df["wage"].values,
+>     X=df[["experience"]].values,
+>     fe=df[["firm_id", "year"]],
+>     cluster=df["firm_id"].values,
+>     solver="lsmr",   # or "map" (faster default) / "lsqr"
+> )
+> ```
+>
+> StatsPAI ships additional capabilities `pyreghdfe` never provided:
+> PPML-HDFE (`sp.ppmlhdfe`), a formula interface
+> (`sp.hdfe_ols("y ~ x | firm + year", data=df)`), a Rust-accelerated
+> mean-sweep kernel, and a unified result object with
+> `.summary()` / `.to_latex()` / `.to_excel()`.
+>
+> **Migration guide:**
+> <https://github.com/brycewang-stanford/StatsPAI/blob/main/MIGRATION.md#migrating-from-pyreghdfe>
+>
+> **What the 0.3.0 release does:** it still installs and works. Importing
+> `pyreghdfe` now emits a `DeprecationWarning` with a migration link;
+> no API was broken. Future bugs and feature requests should be filed
+> against StatsPAI — this repository is archived.
+
+---
+
 [![Python Version](https://img.shields.io/pypi/pyversions/pyreghdfe)](https://pypi.org/project/pyreghdfe/)
 [![PyPI Version](https://img.shields.io/pypi/v/pyreghdfe)](https://pypi.org/project/pyreghdfe/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)

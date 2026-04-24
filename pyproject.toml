@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyreghdfe"
-version = "0.2.1"
-description = "Python implementation of Stata's reghdfe for high-dimensional fixed effects regression"
+version = "0.3.0"
+description = "DEPRECATED — use StatsPAI (pip install statspai). Final release of the Python reghdfe port."
 readme = "README.md"
 license = "MIT"
 authors = [
@@ -15,7 +15,7 @@ maintainers = [
     {name = "PyRegHDFE Contributors"},
 ]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 7 - Inactive",
     "Intended Audience :: Science/Research",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",

@@ -5,6 +5,56 @@ All notable changes to PyRegHDFE will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-04-24 — FINAL RELEASE — deprecated in favor of StatsPAI
+
+### Deprecated
+
+- **The entire `pyreghdfe` package is deprecated.** `import pyreghdfe`
+  now emits a `DeprecationWarning`. Existing code continues to work
+  (the API is unchanged), but no further updates, bug fixes, or
+  feature development will happen in this repository. Trove classifier
+  flipped to `Development Status :: 7 - Inactive`.
+
+### Why
+
+[StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
+(`pip install statspai`, v1.6.6+) ships the full `pyreghdfe` feature
+surface — multi-way FE OLS, robust / multi-way cluster SE, singleton
+drop, weights, LSMR/LSQR Krylov solvers — plus capabilities that
+`pyreghdfe` never provided:
+
+- PPML-HDFE (Poisson pseudo-ML with HDFE) via `sp.ppmlhdfe`.
+- Formula interface: `sp.hdfe_ols("y ~ x | firm + year", data=df, cluster="firm")`.
+- Rust-accelerated mean-sweep kernel.
+- Unified result object with `.summary()`, `.to_latex()`, `.to_excel()`.
+
+### Migration
+
+```python
+# pyreghdfe (legacy)
+from pyreghdfe import reghdfe
+res = reghdfe(data=df, y="wage", x=["experience"],
+              fe=["firm_id", "year"], cluster=["firm_id"])
+
+# StatsPAI equivalent
+import statspai as sp
+res = sp.absorb_ols(
+    y=df["wage"].values,
+    X=df[["experience"]].values,
+    fe=df[["firm_id", "year"]],
+    cluster=df["firm_id"].values,
+    solver="lsmr",   # or "map" (faster default) / "lsqr"
+)
+```
+
+Full migration guide:
+<https://github.com/brycewang-stanford/StatsPAI/blob/main/MIGRATION.md#migrating-from-pyreghdfe>
+
+### Where to file issues
+
+This repository is archived. Open new issues against StatsPAI:
+<https://github.com/brycewang-stanford/StatsPAI/issues>.
+
 ## [0.1.0] - 2025-01-25
 
 ### Added
@@ -38,23 +88,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Type hints throughout the codebase
 - Pandas-native interface
 
-## [Unreleased]
+## Historical roadmap (superseded)
 
-### Planned for v0.2.0
-- Heterogeneous slopes (group-specific coefficients)
+The roadmap items below were planned before `pyreghdfe` was deprecated.
+They will **not** be implemented here. Equivalent or superior
+functionality is available in
+[StatsPAI](https://github.com/brycewang-stanford/StatsPAI); see its
+changelog for the corresponding feature landings.
+
+- Heterogeneous slopes / group-specific coefficients
 - Parallel processing support
 - Enhanced prediction functionality
 - Additional robust standard error types (HC2, HC3)
-- Performance optimizations
-
-### Planned for v0.3.0
 - Group-level results (`group()` equivalent)
 - Individual fixed effects control (`individual()` equivalent)
 - Save fixed effects estimates (`savefe` equivalent)
-- Advanced diagnostics and testing
-
-### Planned for v1.0.0
-- Full feature parity with Stata reghdfe
-- Enterprise-grade stability and performance
-- Comprehensive documentation and tutorials
-- Integration with popular econometrics packages
+- Full feature parity with Stata `reghdfe`
