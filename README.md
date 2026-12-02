@@ -1,3 +1,5 @@
+> **This package is no longer maintained.** High-dimensional fixed-effects regression now lives in StatsPAI as `sp.feols`, checked against Stata `reghdfe` and R `fixest`. Install with `pip install statspai`, then `import statspai as sp`. The PyPI release stays up so existing environments keep working. See [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and its [documentation](https://brycewang-stanford.github.io/StatsPAI/).
+
 # pyreghdfe
 
 > ## ⚠️ DEPRECATED — use **StatsPAI** instead
